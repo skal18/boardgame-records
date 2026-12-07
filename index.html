@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <title>ボードゲーム戦績ノート</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="intro">
+      <div>
+        <h1>ボードゲーム<br class="mobile-break">戦績ノート</h1>
+        <p>遊んだゲームの得点と勝者を記録する。</p>
+      </div>
+      <div class="board" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="entry-title">
+        <h2 id="entry-title">戦績を記録</h2>
+        <form id="match-form">
+          <div class="game-fields">
+            <label class="field">
+              <span>ゲーム名</span>
+              <input name="game" type="text" placeholder="例：カタン" required>
+            </label>
+            <label class="field">
+              <span>プレイ日</span>
+              <input name="date" type="date" required>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>参加者と得点</legend>
+            <p class="hint" id="winner-hint">勝者にチェックを入れてください。複数選べます。</p>
+            <div class="player-grid column-labels" aria-hidden="true">
+              <span>参加者名</span><span>得点</span><span>勝者</span><span></span>
+            </div>
+            <div id="players"></div>
+            <button class="add-button" id="add-player" type="button">＋ 参加者を追加</button>
+          </fieldset>
+
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button class="save-button" type="submit">戦績を保存</button>
+          <p id="save-status" class="status" role="status"></p>
+        </form>
+      </section>
+
+      <div class="history-column">
+        <section class="panel" id="win-rates" aria-labelledby="win-rates-title" hidden>
+          <h2 id="win-rates-title">参加者別の勝率</h2>
+          <p class="hint win-rate-hint">全ゲームの戦績を同じ名前でまとめて集計します。</p>
+          <table class="win-rate-table" aria-labelledby="win-rates-title">
+            <thead>
+              <tr>
+                <th scope="col">参加者</th>
+                <th scope="col">対戦数</th>
+                <th scope="col">勝利数</th>
+                <th scope="col">勝率</th>
+              </tr>
+            </thead>
+            <tbody id="win-rate-rows"></tbody>
+          </table>
+        </section>
+
+        <section class="panel history" aria-labelledby="history-title">
+          <div class="section-heading">
+            <h2 id="history-title" tabindex="-1">戦績一覧</h2>
+            <span id="match-count" class="count">0 件</span>
+          </div>
+          <p id="storage-error" class="error" role="alert" hidden></p>
+          <p id="history-status" class="status" role="status"></p>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p>戦績はまだありません</p>
+            <p class="hint">保存するとここに表示されます。</p>
+          </div>
+          <ol id="history-list" class="history-list"></ol>
+        </section>
+      </div>
+    </div>
+
+    <footer>戦績は、このブラウザに保存されます。</footer>
+  </main>
+
+  <template id="player-template">
+    <div class="player-grid player-row">
+      <input class="player-name" type="text" placeholder="名前" required>
+      <input class="player-score" type="number" step="any" placeholder="0" required>
+      <label class="winner-cell">
+        <input class="player-winner" type="checkbox" aria-describedby="winner-hint">
+      </label>
+      <button class="remove-player" type="button" hidden>×</button>
+    </div>
+  </template>
+</body>
+</html>
